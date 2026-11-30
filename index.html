@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Promise of Love · La Solasta</title><meta name="theme-color" content="#6a1417">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--w:#6a1417;--w2:#4d0d10;--cr:#efe4d3;--cr2:#f6efe3;--ink:#5a1214}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Montserrat',sans-serif;background:#2b0608;color:var(--cr)}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.slide{position:absolute;left:50%;top:50%;width:100vw;height:100svh;translate:-50% -50%;container-type:size;font-size:clamp(13px,4cqw,21px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9em;padding:3.4em 1.6em 3em;text-align:center;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;opacity:0;visibility:hidden;scale:.97;transition:.6s,visibility 0s .6s;background-color:var(--w);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");background-blend-mode:soft-light}
+.slide::-webkit-scrollbar{display:none}.slide::before,.slide::after{content:"";flex:1 0 0}.slide>*{flex-shrink:0}
+.slide.on{opacity:1;visibility:visible;scale:1;transition-delay:0s}
+@media(min-width:700px){.slide{height:min(94svh,900px);width:calc(min(94svh,900px)*.8);box-shadow:0 30px 80px #000a}}
+.tag{position:absolute;top:1.4em;left:1.5em;font:600 .6em 'Cormorant Garamond';letter-spacing:.25em}
+.cap{font:600 .8em 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase}
+.sc{font-family:'Pinyon Script',cursive;font-size:3.1em;line-height:1.05}
+.it{font-style:italic;font-weight:600}
+p{line-height:1.6;max-width:24em;font-size:.9em}
+.pill{background:#ffffff26;border-radius:.6em;padding:.15em .7em}
+.btn{background:var(--cr);color:var(--ink);padding:.9em 1.8em;border-radius:99px;font-weight:600;letter-spacing:.06em;font-size:.85em;transition:.3s;z-index:3;box-shadow:0 8px 22px #0005}
+.btn:hover{translate:0 -2px;box-shadow:0 0 0 4px #efe4d355,0 10px 28px #0007}.btn[hidden],.btn:disabled{display:none}
+.btn.ghost{background:none;color:var(--cr);border:1px solid #efe4d388;padding:.6em 1.2em}
+.bk{position:absolute;bottom:1em;left:1.2em;font-size:1.2em;opacity:.7;z-index:4}
+.heart{font-size:2.4em;cursor:pointer;animation:hb 1.6s infinite}@keyframes hb{50%{scale:1.15}}
+.glow{text-shadow:0 0 18px #efe4d366}
+.para{display:grid;gap:1em;text-align:left;max-width:24em}.para p{max-width:none}
+.spec{list-style:none;text-align:left;font-size:.85em;display:grid;gap:.4em;max-width:24em;border-top:1px solid #efe4d355;padding-top:1em}.spec b{font:600 1em 'Cormorant Garamond';letter-spacing:.15em;text-transform:uppercase}
+/* scratch */
+.scr{position:relative;width:min(100%,19em);aspect-ratio:2/1;border-radius:.6em;overflow:hidden;box-shadow:0 10px 26px #0006}
+.prize{position:absolute;inset:0;background:var(--cr);color:var(--ink);display:grid;place-items:center;padding:.8em;line-height:1.3}
+.prize .sc{font-size:2em;color:var(--w)}.scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .8s}
+/* calendar */
+.cal{width:100%;max-width:20em}.ch{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:.6em}.ch button{font-size:1.4em;padding:0 .5em}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:.25em;font-size:.85em}.cg i{font:600 .8em 'Cormorant Garamond';letter-spacing:.1em;font-style:normal;opacity:.8}
+.cg button{aspect-ratio:1;border-radius:99px;transition:.25s}.cg button:disabled{opacity:.3;cursor:default}.cg button:not(:disabled):hover{background:#ffffff33}.cg button.sel{background:var(--cr);color:var(--ink);font-weight:600}
+/* terms */
+.cls{display:grid;gap:.6em;width:100%;max-width:23em}.cl{position:relative;text-align:left;padding:.8em 1em;border:1px dashed #efe4d388;border-radius:.5em;font-size:.82em;line-height:1.45;transition:.3s}.cl:hover{background:#ffffff1a}
+.cl.on{background:#ffffff26;border-style:solid}.cl .st{position:absolute;right:.7em;bottom:.2em;font:1.7em 'Pinyon Script';opacity:0;rotate:-8deg;transition:.4s;scale:1.6}.cl.on .st{opacity:1;scale:1}
+/* sign */
+.pad{width:100%;max-width:21em;background:var(--cr2);border-radius:.6em;height:7.5em;position:relative;box-shadow:0 10px 26px #0006}.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pad span{position:absolute;left:1em;bottom:.5em;right:1em;border-top:1px solid #5a121455;color:#5a121499;font:italic .6em Montserrat;text-align:left;padding-top:.3em;pointer-events:none}
+.q{font-size:1.15em;line-height:1.45;max-width:18em;font-weight:400}
+.row{display:flex;gap:.7em;align-items:center;justify-content:center;flex-wrap:wrap;z-index:3}
+#win{display:none;flex-direction:column;align-items:center;gap:.8em;z-index:3}.done #win{display:flex}.done .ask,.done .bk{display:none}.ask{display:contents}
+.keep{background:var(--cr2);color:var(--ink);padding:1em 1.2em;border-radius:.5em;rotate:-2deg;box-shadow:0 12px 28px #0007;width:17em}.keep .cap{font-size:.65em}.keep .sc{font-size:2em}.keep img{width:70%;display:block;margin:.2em auto 0}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:50}
+#toast{position:fixed;top:12px;left:50%;translate:-50% -80px;background:var(--cr);color:var(--ink);padding:.6em 1.2em;border-radius:99px;z-index:70;transition:.4s;font:600 .9rem Montserrat;box-shadow:0 6px 18px #0005}#toast.on{translate:-50% 0}
+.sp{position:fixed;pointer-events:none;z-index:98;color:var(--cr);animation:spk .8s forwards}@keyframes spk{to{translate:0 24px;scale:0;opacity:0}}
+</style></head><body>
+<canvas id="cv"></canvas><div id="toast"></div>
+
+<section class="slide" id="s0"><span class="tag">1/6</span>
+ <div class="heart glow" id="ht">♥</div>
+ <div class="sc glow">A Promise<br>of Love</div>
+ <span class="cap">The La Solasta Collection</span>
+ <span class="sc" style="font-size:1.8em">by a very nervous admirer</span>
+ <button class="btn go" style="margin-top:.8em">OPEN THE COLLECTION</button></section>
+
+<section class="slide" id="s1"><span class="tag">2/6</span><button class="bk back">←</button>
+ <div class="sc">About this collection</div><span class="cap">Limited edition · one of one</span>
+ <div class="para"><p>Every collection starts with an idea. This one started with a very specific person: you, La Solasta. I looked for a better word than <span class="pill">lovely</span> and couldn't find one, so I made a whole page instead.</p>
+ <p>You are easy to enjoy. Not in a loud way. You make time feel softer, and a regular Tuesday gets better lighting with you in it. I don't think that's a coincidence.</p>
+ <p>I like your little habits, the way you say things with your face before your words catch up, and how you can look completely unbothered and ridiculously charming at once. It seems unfair to everyone else.</p>
+ <p>I'm not offering perfect. My jokes are proof. I'm offering the good kind of ordinary: snacks, long chats, bad movie picks, and a person who is, quietly, very much on your side.</p></div>
+ <ul class="spec"><li><b>Materials</b> · good humor, terrible puns</li><li><b>Origin</b> · made with a slightly nervous heart</li><li><b>Care</b> · compliments and snacks, as needed</li><li><b>Expiry</b> · none</li></ul>
+ <button class="btn go">CONTINUE</button></section>
+
+<section class="slide" id="s2"><span class="tag">3/6</span><button class="bk back">←</button>
+ <div class="sc">Scratch &amp; win</div><span class="cap">use a finger, no cheating</span>
+ <div class="scr"><div class="prize"><div><span class="cap">you won</span><div class="sc">one (1) admirer</div><span style="font-size:.6em">non-refundable · no returns · terms apply</span></div></div><canvas id="sc"></canvas></div>
+ <p id="r2" style="min-height:3em">Scratch the silver to find out what you won.</p><button class="btn go" hidden>CONTINUE</button></section>
+
+<section class="slide" id="s3"><span class="tag">4/6</span><button class="bk back">←</button>
+ <div class="sc">Dates</div><span class="cap">pick our first date</span>
+ <div class="cal"><div class="ch"><button id="pm">‹</button><span id="mn"></span><button id="nm">›</button></div><div class="cg" id="cg"></div></div>
+ <div><span class="cap">Orders</span><br><span class="it pill">open until you say yes</span></div>
+ <div><span class="cap">Pickup &amp; delivery</span><br><span class="it pill" id="r3">from the day you pick</span></div>
+ <button class="btn go" hidden>CONTINUE</button></section>
+
+<section class="slide" id="s4"><span class="tag">5/6</span><button class="bk back">←</button>
+ <div class="sc">Terms &amp; Conditions</div><span class="cap">tap each clause to initial it</span>
+ <div class="cls"><button class="cl">1. Daily compliments are non-negotiable.<span class="st">L.S.</span></button><button class="cl">2. Snack sharing is mandatory. Fries included.<span class="st">L.S.</span></button><button class="cl">3. Many photos will be taken. You will pretend to hate them.<span class="st">L.S.</span></button><button class="cl">4. Both parties may laugh at bad jokes. Mostly mine.<span class="st">L.S.</span></button><button class="cl">5. No grand promises of perfection. Just good company, and seeing where this goes.<span class="st">L.S.</span></button></div>
+ <p id="r4" style="min-height:1.6em">0 of 5 initialed</p><button class="btn go" hidden>CONTINUE</button></section>
+
+<section class="slide" id="s5"><span class="tag">6/6</span><button class="bk back">←</button>
+ <div class="ask"><span class="sc">One last thing, La Solasta...</span>
+ <div class="q">Okay, so here's my pitch: I'm already your biggest fan, so how would you feel about <span class="pill">making it official</span> and being my girlfriend?</div>
+ <span class="cap">Sign below to accept</span>
+ <div class="pad"><canvas id="sg"></canvas><span>La Solasta</span></div>
+ <div class="row"><button class="btn ghost" id="clr">CLEAR</button><button class="btn" id="seal" disabled>SIGN &amp; SEAL IT ♡</button></div></div>
+ <div id="win"><div class="sc" style="font-size:3.4em">It's a yes! ♡</div><span class="sc" style="font-size:1.8em">Well, look at us. A new little chapter begins.</span>
+ <p>Here's to more laughter, more photographs, spontaneous adventures, silly conversations, and all the little moments we'll get to call ours.</p>
+ <div class="keep"><span class="cap">Officially us</span><div class="sc">La Solasta ♡</div><img id="sgi" alt="signature"><span class="cap">The beginning of something beautiful</span></div>
+ <div class="row"><button class="btn" id="save">KEEP THIS LITTLE MEMORY</button><button class="btn ghost" id="again">REPLAY</button></div></div></section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],S=$$('.slide');let n=0,inited={};
+function show(i){S[n].classList.remove('on');n=i;S[n].classList.add('on');S[n].scrollTop=0;if(i==2&&!inited.sc){inited.sc=1;setTimeout(initSc,50)}if(i==5&&!inited.sg){inited.sg=1;setTimeout(initSg,50)}}
+$$('.go').forEach(b=>b.onclick=()=>show(n+1));$$('.back').forEach(b=>b.onclick=()=>show(n-1));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
+/* sparkles + confetti */
+const cv=$('#cv'),cx=cv.getContext('2d');let P=[],run=0;const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
+function add(x,y,k,v,ch){for(let i=0;i<k;i++){const a=Math.random()*6.28,s=Math.random()*v+2;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-v/3,r:0,c:ch[Math.random()*ch.length|0],col:['#efe4d3','#e8b4b8','#fff','#d9a066'][Math.random()*4|0],l:100+Math.random()*50,s:10+Math.random()*14})}if(!run){run=1;lp()}}
+function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l--;p.r+=.1;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.col;cx.font=p.s+'px serif';cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillText(p.c,0,0);cx.restore()});P.length?requestAnimationFrame(lp):(run=0,cx.clearRect(0,0,cv.width,cv.height))}
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,canvas'))add(e.clientX,e.clientY,7,4,['✦','♥','·'])});
+let lt=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||Date.now()-lt<80)return;lt=Date.now();const s=document.createElement('span');s.className='sp';s.textContent=Math.random()>.5?'✦':'♥';s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;font-size:${8+Math.random()*9}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),800)});
+const HT=['Hello, you.','Still here. Still nervous.','Keep going, it gets better.','Good taste, tapping hearts.'];$('#ht').onclick=e=>{toast(HT[Math.random()*4|0]);add(e.clientX,e.clientY,14,6,['♥','✦'])};
+/* scratch card */
+function initSc(){const c=$('#sc'),r=c.getBoundingClientRect(),d=2;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,'#b9b4ad');g.addColorStop(.5,'#e4dfd8');g.addColorStop(1,'#a8a39c');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+ x.fillStyle='#6a1417';x.font=`600 ${c.height*.13}px Montserrat`;x.textAlign='center';x.fillText('SCRATCH HERE ✦',c.width/2,c.height/2+c.height*.05);
+ let dn=0,dw=0;const sc=e=>{const b=c.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc((e.clientX-b.left)*d,(e.clientY-b.top)*d,c.height*.11,0,6.28);x.fill()};
+ c.onpointerdown=e=>{dw=1;c.setPointerCapture(e.pointerId);sc(e)};c.onpointermove=e=>{if(dw)sc(e)};
+ c.onpointerup=()=>{dw=0;if(dn)return;const im=x.getImageData(0,0,c.width,c.height).data;let t=0,cl=0;for(let i=3;i<im.length;i+=64){t++;if(im[i]<20)cl++}
+  if(cl/t>.4){dn=1;c.style.opacity=0;c.style.pointerEvents='none';$('#r2').textContent='Winner! Prize details above. Please collect responsibly.';$('#s2 .go').hidden=false;add(innerWidth/2,innerHeight*.45,50,12,['✦','♥','✧'])}}}
+/* calendar */
+const td=new Date();td.setHours(0,0,0,0);let off=0,pick='';
+function cal(){const b=new Date(td.getFullYear(),td.getMonth()+off,1),dim=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();
+ $('#mn').textContent=b.toLocaleDateString('en-US',{month:'long',year:'numeric'});let h='SMTWTFS'.split('').map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(b.getDay());
+ for(let d=1;d<=dim;d++){const dt=new Date(b.getFullYear(),b.getMonth(),d),k=dt.toDateString();h+=`<button data-d="${k}" ${dt<td?'disabled':''} class="${k===pick?'sel':''}">${d}</button>`}
+ $('#cg').innerHTML=h;$$('#cg button').forEach(x=>x.onclick=()=>{pick=x.dataset.d;const f=new Date(pick).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('#r3').textContent='from '+f+'. Snacks mandatory.';$('#s3 .go').hidden=false;add(x.getBoundingClientRect().left,x.getBoundingClientRect().top,10,5,['♥','✦']);cal()})}
+$('#pm').onclick=()=>{if(off>0){off--;cal()}};$('#nm').onclick=()=>{if(off<3){off++;cal()}};cal();
+/* terms */
+let ini=0;$$('.cl').forEach(c=>c.onclick=()=>{if(c.classList.contains('on'))return;c.classList.add('on');ini++;$('#r4').textContent=ini+' of 5 initialed';const r=c.getBoundingClientRect();add(r.right-30,r.bottom-10,8,4,['✦','♥']);if(ini==5){$('#r4').textContent='All initialed. Very thorough of you.';$('#s4 .go').hidden=false}});
+/* signature */
+let ink=0,sgc,sx;function initSg(){sgc=$('#sg');const r=sgc.getBoundingClientRect();sgc.width=r.width*2;sgc.height=r.height*2;sx=sgc.getContext('2d');sx.lineWidth=5;sx.lineCap=sx.lineJoin='round';sx.strokeStyle='#5a1214';let dw=0,px,py;
+ const pt=e=>{const b=sgc.getBoundingClientRect();return[(e.clientX-b.left)*2,(e.clientY-b.top)*2]};
+ sgc.onpointerdown=e=>{dw=1;sgc.setPointerCapture(e.pointerId);[px,py]=pt(e);sx.beginPath();sx.arc(px,py,2.5,0,6.28);sx.fillStyle='#5a1214';sx.fill()};
+ sgc.onpointermove=e=>{if(!dw)return;const[x,y]=pt(e);sx.beginPath();sx.moveTo(px,py);sx.lineTo(x,y);sx.stroke();px=x;py=y;ink+=1;if(ink>12)$('#seal').disabled=false};sgc.onpointerup=()=>dw=0}
+$('#clr').onclick=()=>{sx.clearRect(0,0,sgc.width,sgc.height);ink=0;$('#seal').disabled=true};
+function sigPng(){const t=document.createElement('canvas');t.width=sgc.width;t.height=sgc.height;const x=t.getContext('2d');x.fillStyle='#f6efe3';x.fillRect(0,0,t.width,t.height);x.drawImage(sgc,0,0);return t.toDataURL('image/png')}
+let sent=0,SIG='';$('#seal').onclick=()=>{SIG=sigPng();$('#sgi').src=SIG;$('#s5').classList.add('done');$('#s5').scrollTop=0;[0,300,700].forEach(t=>setTimeout(()=>add(innerWidth/2,innerHeight*.45,70,16,['♥','✦','✧','♥']),t));
+ if(!sent){sent=1;fetch('/api/yes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sig:SIG,date:pick?new Date(pick).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):''})}).catch(()=>{})}};
+$('#again').onclick=()=>location.reload();
+/* keepsake */
+$('#save').onclick=()=>{try{const W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#6a1417';x.fillRect(0,0,W,H);x.fillStyle='#efe4d3';x.textAlign='center';
+ x.font='600 34px serif';x.fillText('O F F I C I A L L Y   U S',W/2,200);x.font='170px "Pinyon Script",cursive';x.fillText('La Solasta ♡',W/2,420);
+ const im=new Image();im.onload=()=>{x.fillStyle='#f6efe3';x.fillRect(190,600,700,300);x.drawImage(im,210,620,660,260);x.fillStyle='#efe4d3';x.font='600 32px serif';x.fillText('THE BEGINNING OF SOMETHING BEAUTIFUL',W/2,1080);x.font='70px "Pinyon Script",cursive';x.fillText('A new little chapter begins.',W/2,1190);
+  const l=document.createElement('a');l.download='la-solasta-officially-us.png';l.href=c.toDataURL('image/png');l.click();toast('Saved ♡')};im.src=SIG}catch(e){toast('Try this on the deployed site.')}};
+show(0);
+</script></body></html>
