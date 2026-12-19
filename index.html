@@ -34,7 +34,8 @@ p{line-height:1.6;max-width:24em;font-size:.9em}
 /* calendar */
 .cal{width:100%;max-width:20em}.ch{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:.6em}.ch button{font-size:1.4em;padding:0 .5em}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:.25em;font-size:.85em}.cg i{font:600 .8em 'Cormorant Garamond';letter-spacing:.1em;font-style:normal;opacity:.8}
-.cg button{aspect-ratio:1;border-radius:99px;transition:.25s}.cg button:disabled{opacity:.3;cursor:default}.cg button:not(:disabled):hover{background:#ffffff33}.cg button.sel{background:var(--cr);color:var(--ink);font-weight:600}
+.cg button{aspect-ratio:1;border-radius:99px;transition:.25s}.cg button:hover{background:#ffffff33}.cg button.sel{background:var(--cr);color:var(--ink);font-weight:600}
+.cg button.now{box-shadow:inset 0 0 0 1px #efe4d3aa}
 /* terms */
 .cls{display:grid;gap:.6em;width:100%;max-width:23em}.cl{position:relative;text-align:left;padding:.8em 1em;border:1px dashed #efe4d388;border-radius:.5em;font-size:.82em;line-height:1.45;transition:.3s}.cl:hover{background:#ffffff1a}
 .cl.on{background:#ffffff26;border-style:solid}.cl .st{position:absolute;right:.7em;bottom:.2em;font:1.7em 'Pinyon Script';opacity:0;rotate:-8deg;transition:.4s;scale:1.6}.cl.on .st{opacity:1;scale:1}
@@ -73,10 +74,9 @@ p{line-height:1.6;max-width:24em;font-size:.9em}
  <p id="r2" style="min-height:3em">Scratch the silver to find out what you won.</p><button class="btn go" hidden>CONTINUE</button></section>
 
 <section class="slide" id="s3"><span class="tag">4/6</span><button class="bk back">←</button>
- <div class="sc">Dates</div><span class="cap">pick our first date</span>
+ <div class="sc">Our Date</div><span class="cap">tap the day we become official</span>
  <div class="cal"><div class="ch"><button id="pm">‹</button><span id="mn"></span><button id="nm">›</button></div><div class="cg" id="cg"></div></div>
- <div><span class="cap">Orders</span><br><span class="it pill">open until you say yes</span></div>
- <div><span class="cap">Pickup &amp; delivery</span><br><span class="it pill" id="r3">from the day you pick</span></div>
+ <div><span class="cap">Status</span><br><span class="it pill" id="r3">tap the right date to continue</span></div>
  <button class="btn go" hidden>CONTINUE</button></section>
 
 <section class="slide" id="s4"><span class="tag">5/6</span><button class="bk back">←</button>
@@ -115,13 +115,17 @@ function initSc(){const c=$('#sc'),r=c.getBoundingClientRect(),d=2;c.width=r.wid
  c.onpointerdown=e=>{dw=1;c.setPointerCapture(e.pointerId);sc(e)};c.onpointermove=e=>{if(dw)sc(e)};
  c.onpointerup=()=>{dw=0;if(dn)return;const im=x.getImageData(0,0,c.width,c.height).data;let t=0,cl=0;for(let i=3;i<im.length;i+=64){t++;if(im[i]<20)cl++}
   if(cl/t>.4){dn=1;c.style.opacity=0;c.style.pointerEvents='none';$('#r2').textContent='Winner! Prize details above. Please collect responsibly.';$('#s2 .go').hidden=false;add(innerWidth/2,innerHeight*.45,50,12,['✦','♥','✧'])}}}
-/* calendar */
-const td=new Date();td.setHours(0,0,0,0);let off=0,pick='';
-function cal(){const b=new Date(td.getFullYear(),td.getMonth()+off,1),dim=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();
+/* calendar: pick the day we became official (only today is correct, checked in realtime) */
+const MSG={past:'That date has already passed.',future:'That one is still sooo far away.',today:'Yes, today. This is the day it begins ♡'};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};let off=0,pick='';
+function cal(){const td=today(),b=new Date(td.getFullYear(),td.getMonth()+off,1),dim=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();
  $('#mn').textContent=b.toLocaleDateString('en-US',{month:'long',year:'numeric'});let h='SMTWTFS'.split('').map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(b.getDay());
- for(let d=1;d<=dim;d++){const dt=new Date(b.getFullYear(),b.getMonth(),d),k=dt.toDateString();h+=`<button data-d="${k}" ${dt<td?'disabled':''} class="${k===pick?'sel':''}">${d}</button>`}
- $('#cg').innerHTML=h;$$('#cg button').forEach(x=>x.onclick=()=>{pick=x.dataset.d;const f=new Date(pick).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('#r3').textContent='from '+f+'. Snacks mandatory.';$('#s3 .go').hidden=false;add(x.getBoundingClientRect().left,x.getBoundingClientRect().top,10,5,['♥','✦']);cal()})}
-$('#pm').onclick=()=>{if(off>0){off--;cal()}};$('#nm').onclick=()=>{if(off<3){off++;cal()}};cal();
+ for(let d=1;d<=dim;d++){const dt=new Date(b.getFullYear(),b.getMonth(),d),k=dt.toDateString();h+=`<button data-d="${k}" class="${k===pick?'sel':''} ${k===td.toDateString()?'now':''}">${d}</button>`}
+ $('#cg').innerHTML=h;$$('#cg button').forEach(x=>x.onclick=()=>{const dt=new Date(x.dataset.d),diff=dt-today(),r=x.getBoundingClientRect();
+  if(diff<0){pick='';$('#r3').textContent=MSG.past;$('#s3 .go').hidden=true;cal();return}
+  if(diff>0){pick='';$('#r3').textContent=MSG.future;$('#s3 .go').hidden=true;cal();return}
+  pick=x.dataset.d;$('#r3').textContent=MSG.today;$('#s3 .go').hidden=false;add(r.left,r.top,10,5,['♥','✦']);cal()})}
+$('#pm').onclick=()=>{if(off>-12){off--;cal()}};$('#nm').onclick=()=>{if(off<12){off++;cal()}};cal();
 /* terms */
 let ini=0;$$('.cl').forEach(c=>c.onclick=()=>{if(c.classList.contains('on'))return;c.classList.add('on');ini++;$('#r4').textContent=ini+' of 5 initialed';const r=c.getBoundingClientRect();add(r.right-30,r.bottom-10,8,4,['✦','♥']);if(ini==5){$('#r4').textContent='All initialed. Very thorough of you.';$('#s4 .go').hidden=false}});
 /* signature */
